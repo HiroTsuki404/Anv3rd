@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 3rd Anniversary, Sayang! 💕</title>
+  <meta name="description" content="A romantic celebration of our 3rd anniversary — June 30, 2023 to forever." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================
+       RESET & BASE
+       ====================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      color: #5a3e36;
+      background: #fdf6f0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ======================================================
+       DESIGN TOKENS
+       ====================================================== */
+    :root {
+      --cream:       #fdf6f0;
+      --cream-dark:  #f5ebe0;
+      --blush:       #f2d7d5;
+      --blush-deep:  #e8b4b8;
+      --rose:        #d4878f;
+      --gold:        #c9a96e;
+      --gold-light:  #e8d5a3;
+      --brown:       #5a3e36;
+      --brown-light: #8b6f5e;
+      --white:       #fffaf5;
+      --shadow:      0 4px 24px rgba(90, 62, 54, 0.08);
+      --shadow-lg:   0 8px 40px rgba(90, 62, 54, 0.12);
+      --radius:      16px;
+      --radius-sm:   10px;
+      --transition:  0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ======================================================
+       UTILITY: FADE-IN ON SCROLL
+       ====================================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================
+       FLOATING HEARTS BACKGROUND
+       ====================================================== */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floating-hearts span {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    /* ======================================================
+       SECTION COMMON
+       ====================================================== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 1.25rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      text-align: center;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--brown-light);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .divider {
+      display: block;
+      margin: 0 auto 2.5rem;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border: none;
+    }
+
+    /* ======================================================
+       1. HERO SECTION
+       ====================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      overflow: hidden;
+    }
+
+    /* Hero background image */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(253, 246, 240, 0.15) 0%,
+          rgba(253, 246, 240, 0.7) 60%,
+          var(--cream) 100%
+        ),
+        url('https://drive.google.com/thumbnail?id=1Afm-uIS03UE8zKrlQNacLRTPvWfQLcAE&sz=w800')
+        center / cover no-repeat;
+      z-index: -1;
+    }
+
+    .hero__badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+      50%      { box-shadow: 0 0 0 12px rgba(201, 169, 110, 0); }
+    }
+
+    .hero__photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-lg), 0 0 0 8px rgba(232, 180, 184, 0.25);
+      margin-bottom: 1.5rem;
+      animation: heroFloat 4s ease-in-out infinite;
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .hero__heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 3rem);
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .hero__heading em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .hero__sub {
+      font-size: 0.95rem;
+      color: var(--brown-light);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    /* Count-up Timer */
+    .timer {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .timer__block {
+      background: var(--white);
+      border: 1px solid var(--blush);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.8rem;
+      min-width: 72px;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .timer__block:hover {
+      transform: translateY(-2px);
+    }
+    .timer__number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .timer__label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--brown-light);
+      margin-top: 0.25rem;
+    }
+
+    .hero__scroll-hint {
+      margin-top: 2.5rem;
+      font-size: 0.75rem;
+      color: var(--brown-light);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero__scroll-hint span {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 0.25rem;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    /* ======================================================
+       2. TIMELINE / OUR JOURNEY
+       ====================================================== */
+    .timeline-section {
+      background: var(--cream-dark);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    /* Vertical line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blush-deep), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    .timeline__item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+    .timeline__item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Dot on the line */
+    .timeline__item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 3px solid var(--cream-dark);
+      box-shadow: 0 0 0 3px var(--blush-deep);
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    .timeline__item:hover::before {
+      transform: scale(1.3);
+    }
+
+    .timeline__card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 3px solid var(--gold-light);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .timeline__card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .timeline__date {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline__desc {
+      font-size: 0.85rem;
+      color: var(--brown-light);
+      line-height: 1.6;
+    }
+
+    /* ======================================================
+       3. MEMORY GALLERY
+       ====================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(90, 62, 54, 0) 30%,
+        rgba(90, 62, 54, 0.75) 100%
+      );
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item__overlay p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--white);
+      font-size: 0.9rem;
+      transform: translateY(8px);
+      transition: transform var(--transition);
+    }
+
+    /* Hover / Active (tap) states */
+    .gallery-item:hover img,
+    .gallery-item.tapped img {
+      transform: scale(1.08);
+    }
+    .gallery-item:hover .gallery-item__overlay,
+    .gallery-item.tapped .gallery-item__overlay {
+      opacity: 1;
+    }
+    .gallery-item:hover .gallery-item__overlay p,
+    .gallery-item.tapped .gallery-item__overlay p {
+      transform: translateY(0);
+    }
+
+    /* ======================================================
+       LIGHTBOX / FULLSCREEN VIEWER
+       ====================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox__img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 8px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox.active .lightbox__img {
+      transform: scale(1);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, transform 0.25s ease;
+      z-index: 10;
+    }
+    .lightbox__close:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.3rem;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, transform 0.25s ease;
+      z-index: 10;
+    }
+    .lightbox__nav:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox__nav--prev { left: 0.75rem; }
+    .lightbox__nav--next { right: 0.75rem; }
+
+    .lightbox__counter {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      z-index: 10;
+    }
+
+    /* Hide nav arrows on very small screens, rely on swipe */
+    @media (max-width: 480px) {
+      .lightbox__nav {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+      .lightbox__nav--prev { left: 0.4rem; }
+      .lightbox__nav--next { right: 0.4rem; }
+    }
+
+    /* ======================================================
+       4. LOVE LETTER
+       ====================================================== */
+    .letter-section {
+      background: var(--cream-dark);
+    }
+
+    .letter-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0v60M0 30h60' stroke='%23e8d5a355' stroke-width='.4'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, var(--white), #fef9f2);
+      border: 1px solid var(--blush);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow:
+        var(--shadow-lg),
+        inset 0 0 60px rgba(232, 213, 163, 0.12);
+      position: relative;
+    }
+
+    /* Decorative corner flourish */
+    .letter-card::before,
+    .letter-card::after {
+      font-size: 2.5rem;
+      position: absolute;
+      opacity: 0.15;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .letter-card::before {
+      content: '❝';
+      top: 0.5rem;
+      left: 1rem;
+    }
+    .letter-card::after {
+      content: '❞';
+      bottom: 0.5rem;
+      right: 1rem;
+    }
+
+    .letter-card__greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 1rem;
+    }
+
+    .letter-card p {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--brown);
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+
+    .letter-card__sign {
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--rose);
+      margin-top: 1.5rem;
+    }
+
+    /* Wax seal */
+    .letter-card__seal {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .letter-card__seal span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--rose), #b85c6a);
+      color: var(--white);
+      font-size: 1.5rem;
+      box-shadow: 0 3px 12px rgba(212, 135, 143, 0.4);
+    }
+
+    /* ======================================================
+       5. FLIP CARDS
+       ====================================================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card__inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Flip state */
+    .flip-card.flipped .flip-card__inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card__front,
+    .flip-card__back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    .flip-card__front {
+      background: linear-gradient(145deg, var(--white), var(--blush));
+      border: 1px solid var(--blush-deep);
+      box-shadow: var(--shadow);
+    }
+    .flip-card__front-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.15); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.15); }
+      56%      { transform: scale(1); }
+    }
+
+    .flip-card__front p {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--brown);
+      line-height: 1.4;
+    }
+    .flip-card__front small {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.68rem;
+      color: var(--brown-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .flip-card__back {
+      background: linear-gradient(145deg, var(--rose), #c47a82);
+      color: var(--white);
+      transform: rotateY(180deg);
+      box-shadow: var(--shadow-lg);
+    }
+    .flip-card__back-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.7;
+    }
+    .flip-card__back p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* ======================================================
+       FOOTER
+       ====================================================== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 1.25rem 2rem;
+      color: var(--brown-light);
+      font-size: 0.75rem;
+    }
+    footer .footer-heart {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    /* ======================================================
+       RESPONSIVE: TABLET & DESKTOP
+       ====================================================== */
+    @media (min-width: 600px) {
+      section {
+        padding: 5rem 2rem;
+      }
+
+      .hero__photo {
+        width: 220px;
+        height: 220px;
+      }
+
+      .timer__block {
+        min-width: 90px;
+        padding: 1rem 1.2rem;
+      }
+      .timer__number {
+        font-size: 2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .letter-card {
+        padding: 2.5rem 2.5rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        max-width: 960px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       FLOATING HEARTS (AMBIENT BACKGROUND)
+       ===================================================== -->
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+
+  <!-- =====================================================
+       1. HERO SECTION
+       ===================================================== -->
+  <section class="hero" id="hero">
+    <span class="hero__badge">3rd Anniversary</span>
+
+    <!-- Placeholder couple photo — replace src with your own image -->
+    <img
+      class="hero__photo"
+      src="https://drive.google.com/thumbnail?id=1dif56FkuWsZvojRUKOUBfZ7dZsZT6NXW&sz=w800"
+      alt="Foto kita berdua"
+    />
+
+    <h1 class="hero__heading">Happy 3rd Anniversary, <em>ADEEEEK!</em></h1>
+    <p class="hero__sub">Sejak 30 Juni 2023, kamu adalah rumahku.</p>
+
+    <!-- Real-time count-up timer -->
+    <div class="timer" id="timer" aria-label="Durasi hubungan kita">
+      <div class="timer__block">
+        <div class="timer__number" id="timerYears">0</div>
+        <div class="timer__label">Tahun</div>
+      </div>
+      <div class="timer__block">
+        <div class="timer__number" id="timerMonths">0</div>
+        <div class="timer__label">Bulan</div>
+      </div>
+      <div class="timer__block">
+        <div class="timer__number" id="timerDays">0</div>
+        <div class="timer__label">Hari</div>
+      </div>
+      <div class="timer__block">
+        <div class="timer__number" id="timerHours">0</div>
+        <div class="timer__label">Jam</div>
+      </div>
+    </div>
+
+    <div class="hero__scroll-hint">
+      Scroll ke bawah
+      <span>↓</span>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       2. OUR JOURNEY — TIMELINE
+       ===================================================== -->
+  <section class="timeline-section" id="journey">
+    <h2 class="section-title fade-in">Perjalanan Kita 💫</h2>
+    <p class="section-subtitle fade-in">Setiap momen bersamamu adalah cerita yang tak tergantikan</p>
+    <hr class="divider" />
+
+    <div class="timeline">
+      <!-- Milestone 1 -->
+      <div class="timeline__item fade-in">
+        <div class="timeline__card">
+          <div class="timeline__date">30 Juni 2023</div>
+          <h3 class="timeline__title">Awal Mula Semuanya</h3>
+          <p class="timeline__desc">
+            Hari di mana kita bertemu dan mengobrol di discord. Satu obrolan yang mengubah segalanya, dan aku tahu hidupku tak akan pernah sama lagi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 2 -->
+      <div class="timeline__item fade-in">
+        <div class="timeline__card">
+          <div class="timeline__date">Momen Spesial</div>
+          <h3 class="timeline__title">Resmi Jadi Kita</h3>
+          <p class="timeline__desc">
+            Bukan lagi "aku" dan "kamu", tapi "kita". Hari di mana kita memilih untuk berjalan bersama, apapun yang terjadi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 3 -->
+      <div class="timeline__item fade-in">
+        <div class="timeline__card">
+          <div class="timeline__date">Setiap Hari</div>
+          <h3 class="timeline__title">Rumah yang nyaman</h3>
+          <p class="timeline__desc">
+            Bersamamu aku berani buat ungkapin semua hal dan semua hal jadi lebih mudah. dan aku merasa sangat nyaman dan aman berada disamping kamu, kamu adalah rumahku.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       3. MEMORY GALLERY
+       ===================================================== -->
+  <section id="gallery">
+    <h2 class="section-title fade-in">Me & My Lovely Angel 📸</h2>
+    <hr class="divider" />
+
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1AEdz9j1mYMzZu6_WlOfS2CpMb3oClIFk&sz=w800" alt="Kenangan 1" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💕</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1TRh1D2sJvnzerQj3s7Wh4e2wA6-FDPtO&sz=w800" alt="Kenangan 2" loading="lazy" />
+        <div class="gallery-item__overlay"><p>✨</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1MGEbAauGLflP8g94dApBF1p4s2eSfZFe&sz=w800" alt="Kenangan 3" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌸</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1Afm-uIS03UE8zKrlQNacLRTPvWfQLcAE&sz=w800" alt="Kenangan 4" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💛</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1veAR5P4OwogFhc36uD9G6NfbA-kmTYH0&sz=w800" alt="Kenangan 5" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌙</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1emrndZEGk84yEFo6WP3-eMJ3CTsY2WsR&sz=w800" alt="Kenangan 6" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💖</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1BSCdP0E7z06bPkPe70M2MCd1HvX_d8n8&sz=w800" alt="Kenangan 7" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🤍</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1f5KEUPK9RvsItUdRegPJJyvKmvXpfa5d&sz=w800" alt="Kenangan 8" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌟</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1cWLdhGKprK6V410ZY-_6geP0WXbhjSpp&sz=w800" alt="Kenangan 9" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💗</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1B_ZWBOlERMMJz70px6e7WW1VA7kXFyA7&sz=w800" alt="Kenangan 10" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌷</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1quTcn73xwrpGMnDMGFwkIr6eFhF4zIMJ&sz=w800" alt="Kenangan 11" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💕</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1uk4n4tEw55cvbvnctYAjCZfpI0865lcn&sz=w800" alt="Kenangan 12" loading="lazy" />
+        <div class="gallery-item__overlay"><p>✨</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1zH1M6Nf5Zy2mXjx53lUyWZOXtI2IJg4K&sz=w800" alt="Kenangan 13" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌸</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1MkfzmJgXvksILlBa3W0qyjw9DXCqI00b&sz=w800" alt="Kenangan 14" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💛</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=17qmxKL5TM6uxQE77p7ReJNAPnaHxpf80&sz=w800" alt="Kenangan 15" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌙</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1Q6azwRtDM9P61UW6B4QScTPoRbwsOE30&sz=w800" alt="Kenangan 16" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💖</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1pUTJ5XNrjUos8Cvq7-emxM_0zBn22JD9&sz=w800" alt="Kenangan 17" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🤍</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1avbPG4ngXP0ReKYhqGZkYZjVnSseieZv&sz=w800" alt="Kenangan 18" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌟</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1_MzkRGNnsZLj30WOW1QvlJ4VK2csV4iX&sz=w800" alt="Kenangan 19" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💗</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1OZrKP9ZfssvJDB9H2o-7LajDEPyMJBvF&sz=w800" alt="Kenangan 20" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌷</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1sm7hTRPjW-4qLsrPjb4slf4p49Zce-Jp&sz=w800" alt="Kenangan 21" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💕</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1IPIXs0wHZ7D9LHOms1Q-QVqhOyeaq6J7&sz=w800" alt="Kenangan 22" loading="lazy" />
+        <div class="gallery-item__overlay"><p>✨</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1VI5StDCKnZwIezVMdom5XK-VeJj6hgbE&sz=w800" alt="Kenangan 23" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌸</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=16pY988VQVJ8nCFfdeT9RuEe4CVr15NS6&sz=w800" alt="Kenangan 24" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💛</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1edhWWGXpGeNLMKcURxdN_W_GOSUjoIpH&sz=w800" alt="Kenangan 25" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌙</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1WyWgOOGGjswGf02If4pSRE-h-rJEANaR&sz=w800" alt="Kenangan 26" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💖</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1oXCz18qmaHfaOyQ9KVGEnG-WcuCIGXml&sz=w800" alt="Kenangan 27" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🤍</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1q-fhnq8m68iMmW0Mus3eFfsDOopT_rYN&sz=w800" alt="Kenangan 28" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌟</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1wwldmNMzr3VezURqHytC84cxAISV0ZRh&sz=w800" alt="Kenangan 29" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💗</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1FHCLO3zAiyPKlrx6bLS3PsbwBoEclyCM&sz=w800" alt="Kenangan 30" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌷</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1ewnOCbeRffepOtUuuBoevCFpwlbQ0vFh&sz=w800" alt="Kenangan 31" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💕</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1vc1UITlD5-PlhHy8AhlKNCiaqxFXhdP7&sz=w800" alt="Kenangan 32" loading="lazy" />
+        <div class="gallery-item__overlay"><p>✨</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=13gkrqHl42P8oihY4ECBOywR0v20wtTvp&sz=w800" alt="Kenangan 33" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌸</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1FkEYY_NJqspyiymIPeFwDvD4gTAyaSjI&sz=w800" alt="Kenangan 34" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💛</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1R3hL3XL0OMrD4Q9btUEtFyLPDSoq5M7V&sz=w800" alt="Kenangan 35" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌙</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1iGoK_Z9xZdGCaqkB_yVgIb-Ao82AmBia&sz=w800" alt="Kenangan 36" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💖</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1lGjWimmorAp11KvPfC-Nu3n1fNPOgysk&sz=w800" alt="Kenangan 37" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🤍</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=13XpBoWYElnPVdR9wAs1ywanPdD4LWDoS&sz=w800" alt="Kenangan 38" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌟</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1KVzykG3w2tS76nHgthNHtV7ALjEvodDG&sz=w800" alt="Kenangan 39" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💗</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1-iHciTaBWou7SSYiCv7__rPsQGexqskA&sz=w800" alt="Kenangan 40" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌷</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1wUrTvqcy9G5OWg6--3whlHS-nUoZLJC5&sz=w800" alt="Kenangan 41" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💕</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1dif56FkuWsZvojRUKOUBfZ7dZsZT6NXW&sz=w800" alt="Kenangan 42" loading="lazy" />
+        <div class="gallery-item__overlay"><p>✨</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=18XlP0GYjfppc50qKhSf9nbSF-YzzQfAq&sz=w800" alt="Kenangan 43" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌸</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1h8qBpijB_5W89_NAO3PYbcktZxXBo_dd&sz=w800" alt="Kenangan 44" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💛</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=167rAbrRFR-v_O5xaMU5dI5Uo_6IIRq6C&sz=w800" alt="Kenangan 45" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌙</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1u_Mxqn-2qV9pn3ymrOZ-aJVPlR3BSnfM&sz=w800" alt="Kenangan 46" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💖</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1-wDDEjCWm4BUeXKougu7NTxroRJMd1gM&sz=w800" alt="Kenangan 47" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🤍</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1D_LzbqnlFx_zdWHtiBG6GMfdSyrle6Eo&sz=w800" alt="Kenangan 48" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌟</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1zYAkCD2DCIq5DWScgisGQJ__w499B9Bu&sz=w800" alt="Kenangan 49" loading="lazy" />
+        <div class="gallery-item__overlay"><p>💗</p></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://drive.google.com/thumbnail?id=1ZUyZPo4hy-GKwJOfXDXLiWaU2j9vZze2&sz=w800" alt="Kenangan 50" loading="lazy" />
+        <div class="gallery-item__overlay"><p>🌷</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       4. LOVE LETTER
+       ===================================================== -->
+  <section class="letter-section" id="letter">
+    <h2 class="section-title fade-in">Surat Cinta Untukmu 💌</h2>
+    <p class="section-subtitle fade-in">Kata-kata yang selalu ingin aku sampaikan</p>
+    <hr class="divider" />
+
+    <div class="letter-card fade-in">
+      <p class="letter-card__greeting">Untuk yang paling aku sayang,</p>
+
+      <p>
+        Tiga tahun yang lalu, tepatnya 30 Juni 2023, aku bahkan tidak bisa membayangkan 
+        bahwa hidupku akan seindah ini. Kamu datang bukan hanya sebagai seseorang, 
+        tapi sebagai jawaban dari doa yang bahkan tak pernah aku ucapkan.
+      </p>
+
+      <p>
+        Terima kasih karena sudah bertahan — di hari-hari yang indah maupun yang sulit. 
+        Terima kasih karena selalu memilih aku, bahkan saat aku bukan versi terbaikku. 
+        Kamu mengajarkanku bahwa cinta bukan soal sempurna, tapi soal memilih untuk tetap ada.
+      </p>
+
+      <p>
+        Setiap tawa bersamamu adalah melodi favoritku. 
+        Setiap genggaman tanganmu adalah pengingat bahwa aku tidak sendiri. 
+        Tiga tahun ini bukan sekadar angka — ini adalah bukti bahwa kita bisa melewati apapun, bersama.
+      </p>
+
+      <p>
+        Aku tidak tahu apa yang akan datang di depan sana, tapi satu hal yang aku tahu pasti: aku ingin menghadapinya bersamamu. Selamanya, kalau kamu mengizinkan.
+      </p>
+
+      <p>
+        Selamat anniversary ketiga, sayangku cantiku manisku pujaan hatiku istrikuuuuuu i love you more than moreeeeeeeeeeeeeeee. 💕
+      </p>
+
+      <div class="letter-card__sign">
+        Selalu milikmu,<br/>
+        — Aku ❤️
+      </div>
+
+      <div class="letter-card__seal">
+        <span>❤️</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       5. FLIP CARDS (SURPRISE)
+       ===================================================== -->
+  <section id="surprise">
+    <h2 class="section-title fade-in">Kejutan Kecil 🎁</h2>
+    <p class="section-subtitle fade-in">Tap setiap kartu untuk membuka alasannya</p>
+    <hr class="divider" />
+
+    <div class="flip-grid">
+      <!-- Card 1 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card__inner">
+          <div class="flip-card__front">
+            <div class="flip-card__front-icon">💖</div>
+            <p>Alasan Aku Sayang Kamu</p>
+            <small>Tap untuk buka</small>
+          </div>
+          <div class="flip-card__back">
+            <div class="flip-card__back-icon">🌟</div>
+            <p>Karena kamu selalu mengerti aku, bahkan saat aku sendiri tidak mengerti diriku. Meskipun aku kadang masih belum bisa ngertiin kamu tapi kamu selalu menerima kesalahanku dan akupun akan selalu coba terus dan terus untuk mengerti kamu</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card__inner">
+          <div class="flip-card__front">
+            <div class="flip-card__front-icon">💖</div>
+            <p>Alasan Aku Sayang Kamu</p>
+            <small>Tap untuk buka</small>
+          </div>
+          <div class="flip-card__back">
+            <div class="flip-card__back-icon">😂</div>
+            <p>Orang yang selalu sabar dan mau menasihatiku, dan memberikan banyak pelajaran baru tentang berpasangan </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card__inner">
+          <div class="flip-card__front">
+            <div class="flip-card__front-icon">💖</div>
+            <p>Alasan Aku Sayang Kamu</p>
+            <small>Tap untuk buka</small>
+          </div>
+          <div class="flip-card__back">
+            <div class="flip-card__back-icon">🤗</div>
+            <p>Karena pelukanmu terasa seperti rumah — hangat, aman, dan selalu tidak cukup rasanya ingin terus di pelukanmu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card__inner">
+          <div class="flip-card__front">
+            <div class="flip-card__front-icon">💖</div>
+            <p>Alasan Aku Sayang Kamu</p>
+            <small>Tap untuk buka</small>
+          </div>
+          <div class="flip-card__back">
+            <div class="flip-card__back-icon">✨</div>
+            <p>Karena kamu membuatku percaya bahwa aku layak dicintai, apa adanya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       LIGHTBOX MODAL
+       ===================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Lihat foto">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Tutup">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto sebelumnya">❮</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="Foto kenangan" />
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Foto berikutnya">❯</button>
+    <div class="lightbox__counter" id="lightboxCounter"></div>
+  </div>
+
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer>
+    <span class="footer-heart">💕</span>
+    <p>Dibuat dengan sepenuh hati — untuk kamu yang paling berarti.</p>
+    <p style="margin-top: 0.5rem; opacity: 0.6;">30 Juni 2023 — Selamanya</p>
+  </footer>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+       ======================================================= -->
+  <script>
+    /* --------------------------------------------------
+       A. REAL-TIME COUNT-UP TIMER
+       Start date: June 30, 2023 00:00:00 (local time)
+       Displays: X Tahun, X Bulan, X Hari, X Jam
+    -------------------------------------------------- */
+    (function initTimer() {
+      const startDate = new Date(2023, 5, 30, 0, 0, 0); // Month is 0-indexed → 5 = June
+
+      function updateTimer() {
+        const now = new Date();
+
+        // Calculate years, months, days, hours difference
+        let years = now.getFullYear() - startDate.getFullYear();
+        let months = now.getMonth() - startDate.getMonth();
+        let days = now.getDate() - startDate.getDate();
+        let hours = now.getHours() - startDate.getHours();
+
+        // Borrow adjustments
+        if (hours < 0) {
+          hours += 24;
+          days--;
+        }
+        if (days < 0) {
+          // Get the number of days in the previous month of 'now'
+          const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+          days += prevMonth.getDate();
+          months--;
+        }
+        if (months < 0) {
+          months += 12;
+          years--;
+        }
+
+        document.getElementById('timerYears').textContent = years;
+        document.getElementById('timerMonths').textContent = months;
+        document.getElementById('timerDays').textContent = days;
+        document.getElementById('timerHours').textContent = hours;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000); // Update every second
+    })();
+
+
+    /* --------------------------------------------------
+       B. INTERSECTION OBSERVER — FADE-IN ON SCROLL
+    -------------------------------------------------- */
+    (function initFadeIn() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target); // Only animate once
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+    })();
+
+
+    /* --------------------------------------------------
+       C. LIGHTBOX — FULLSCREEN IMAGE VIEWER
+       Click a gallery image to view full-size.
+       Supports prev/next arrows, keyboard, and swipe.
+    -------------------------------------------------- */
+    (function initLightbox() {
+      const lightbox   = document.getElementById('lightbox');
+      const lbImg      = document.getElementById('lightboxImg');
+      const lbCounter  = document.getElementById('lightboxCounter');
+      const btnClose   = document.getElementById('lightboxClose');
+      const btnPrev    = document.getElementById('lightboxPrev');
+      const btnNext    = document.getElementById('lightboxNext');
+
+      // Collect all gallery image sources
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item img'));
+      let currentIndex = 0;
+
+      function showImage(index) {
+        // Wrap around
+        if (index < 0) index = galleryItems.length - 1;
+        if (index >= galleryItems.length) index = 0;
+        currentIndex = index;
+
+        // Use a larger thumbnail for the full view
+        const src = galleryItems[index].src.replace('sz=w800', 'sz=w1600');
+        lbImg.src = src;
+        lbImg.alt = galleryItems[index].alt || 'Foto kenangan';
+        lbCounter.textContent = (currentIndex + 1) + ' / ' + galleryItems.length;
+      }
+
+      function openLightbox(index) {
+        showImage(index);
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scroll
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      // Attach click listeners to each gallery item
+      galleryItems.forEach((img, i) => {
+        img.closest('.gallery-item').addEventListener('click', () => openLightbox(i));
+      });
+
+      // Controls
+      btnClose.addEventListener('click', closeLightbox);
+      btnPrev.addEventListener('click', (e) => { e.stopPropagation(); showImage(currentIndex - 1); });
+      btnNext.addEventListener('click', (e) => { e.stopPropagation(); showImage(currentIndex + 1); });
+
+      // Click outside the image to close
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) showImage(currentIndex + 1); // Swipe left → next
+          else showImage(currentIndex - 1);          // Swipe right → prev
+        }
+      }, { passive: true });
+    })();
+
+
+    /* --------------------------------------------------
+       D. FLOATING HEARTS GENERATOR
+       Creates ambient floating heart emojis
+    -------------------------------------------------- */
+    (function initFloatingHearts() {
+      const container = document.getElementById('floatingHearts');
+      const hearts = ['💕', '💗', '💖', '🤍', '💛', '✨'];
+
+      function createHeart() {
+        const span = document.createElement('span');
+        span.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        span.style.left = Math.random() * 100 + '%';
+        span.style.fontSize = (Math.random() * 0.8 + 0.8) + 'rem';
+        span.style.animationDuration = (Math.random() * 6 + 8) + 's';
+        span.style.animationDelay = (Math.random() * 4) + 's';
+        container.appendChild(span);
+
+        // Clean up old hearts to avoid DOM bloat
+        setTimeout(() => span.remove(), 16000);
+      }
+
+      // Create hearts at intervals
+      for (let i = 0; i < 8; i++) createHeart();
+      setInterval(createHeart, 2500);
+    })();
+  </script>
+
+</body>
+</html>
